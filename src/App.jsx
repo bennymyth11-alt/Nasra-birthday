@@ -19,7 +19,7 @@ import {
   LETTER_PARAGRAPHS,
 } from './data';
 
-const LOCAL_MP3_PATH = '/assets/music/nasra-birthday-song.mp3';
+const LOCAL_MP3_PATH = `${import.meta.env.BASE_URL}assets/music/nasra-birthday-song.mp3`;
 
 /* ==================== GAME 1: PETAL CATCHER ==================== */
 function PetalCatcherGame({ onCelebrate }) {
