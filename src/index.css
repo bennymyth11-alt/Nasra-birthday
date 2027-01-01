@@ -19,19 +19,20 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   font-family: var(--font-sans);
   color: var(--ink);
   background: var(--cream);
   overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 button { font-family: inherit; cursor: pointer; }
 
 /* ==================== PETALS, BURSTS & CURSOR ==================== */
-.petals-layer { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+.petals-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 .floating-petal {
   position: absolute; top: -40px; border-radius: 70% 10% 70% 10%;
   opacity: 0.65; animation: petalFall linear infinite;
@@ -143,7 +144,7 @@ button { font-family: inherit; cursor: pointer; }
 .nav-links { display: flex; align-items: center; gap: 0.3rem; overflow-x: auto; scrollbar-width: none; }
 .nav-links::-webkit-scrollbar { display: none; }
 .nav-pill {
-  white-space: nowrap; display: inline-flex; align-items: center; gap: 0.35rem;
+  flex-shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.35rem;
   padding: 0.45rem 0.85rem; border-radius: 999px; text-decoration: none;
   font-size: 0.86rem; font-weight: 600; color: var(--ink-muted); transition: all 0.25s ease;
 }
@@ -154,7 +155,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ==================== SHARED SECTIONS ==================== */
-.section-block { position: relative; padding: 6.2rem 1.25rem 4.8rem; overflow: hidden; }
+.section-block { position: relative; padding: 6.2rem 1.25rem 4.8rem; overflow: hidden; scroll-margin-top: 6.5rem; }
 .container { max-width: 1020px; margin: 0 auto; position: relative; z-index: 2; }
 .section-header { text-align: center; margin-bottom: 2.8rem; }
 .section-kicker {
@@ -572,6 +573,117 @@ button { font-family: inherit; cursor: pointer; }
 .letter-body p { margin: 0 0 1.25rem; }
 .letter-signoff { margin-top: 2rem; color: var(--pink-deep); font-family: var(--font-script); font-size: clamp(1.55rem, 4vw, 2.2rem); line-height: 1.45; text-align: right; }
 
+/* ==================== MOBILE LAYOUT SAFETY ==================== */
+@media (max-width: 640px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+  img, svg, canvas, video { max-width: 100%; }
+  button, a { max-width: 100%; }
+  p, h1, h2, h3, h4, span { overflow-wrap: anywhere; }
+  .section-block { padding: clamp(5.4rem, 15vw, 6.2rem) clamp(0.75rem, 4.2vw, 1.1rem) 3.6rem; scroll-margin-top: 5.6rem; }
+  .container { width: 100%; min-width: 0; }
+  .section-heading { font-size: clamp(1.8rem, 7.5vw, 2.5rem); }
+  .section-header { margin-bottom: 1.8rem; }
+
+  .intro-screen { min-height: 100svh; padding: max(5.8rem, 12vh) 0.75rem 1.25rem; }
+  .intro-card { padding: clamp(1.5rem, 7vw, 2.2rem) clamp(1rem, 5vw, 1.5rem); border-radius: 26px; }
+  .intro-pretitle { font-size: clamp(1.08rem, 4.7vw, 1.3rem); }
+  .intro-title { font-size: clamp(2.55rem, 12vw, 3.6rem); }
+  .intro-subtitle { font-size: clamp(0.9rem, 3.8vw, 1rem); }
+  .intro-flowers-ring { inset: -8px; }
+
+  .floating-nav-wrap {
+    top: max(8px, env(safe-area-inset-top)); width: calc(100% - 16px); max-width: 100%;
+    justify-content: flex-start; padding: 0.4rem 0.45rem; gap: 0;
+  }
+  .nav-links {
+    width: 100%; min-width: 0; gap: 0.2rem; overflow-x: auto; overflow-y: hidden;
+    padding: 0 0.2rem; scroll-padding-inline: 0.4rem; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-pill { flex-shrink: 0; padding: 0.42rem clamp(0.55rem, 2.5vw, 0.75rem); gap: 0.28rem; font-size: clamp(0.7rem, 3vw, 0.8rem); }
+  .garden-section { min-height: 100svh; padding-top: max(8rem, calc(env(safe-area-inset-top) + 6.5rem)); }
+  .garden-hero-card { padding: clamp(2.2rem, 9vw, 3rem) clamp(1rem, 4.5vw, 1.35rem); border-radius: 28px; }
+  .garden-floral-crown { font-size: clamp(1.25rem, 6vw, 1.6rem); letter-spacing: clamp(0.15rem, 2vw, 0.35rem); }
+  .garden-title { font-size: clamp(2.45rem, 11vw, 3.6rem); }
+  .garden-lead { font-size: clamp(1.1rem, 4.8vw, 1.35rem); }
+  .garden-badges { gap: 0.5rem; margin-bottom: 1.5rem; }
+  .garden-badge { max-width: 100%; padding: 0.4rem 0.7rem; font-size: clamp(0.76rem, 3.4vw, 0.86rem); }
+  .hero-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: auto; max-width: 100%; padding: 0.72rem clamp(0.65rem, 3.5vw, 0.9rem);
+    font-size: clamp(0.78rem, 3.8vw, 0.92rem); line-height: 1.2; white-space: nowrap;
+  }
+
+  .birthday-stage { padding: clamp(1.35rem, 6vw, 2rem) clamp(0.8rem, 4vw, 1.25rem); border-radius: 26px; }
+  .countdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.55rem, 2.5vw, 0.8rem); width: 100%; }
+  .count-box { min-width: 0; padding: clamp(0.75rem, 3vw, 1rem) 0.4rem; border-radius: 16px; }
+  .count-num { font-size: clamp(1.55rem, 7vw, 1.9rem); }
+  .count-label { font-size: clamp(0.68rem, 2.8vw, 0.78rem); line-height: 1.35; overflow-wrap: normal; }
+  .birthday-quote { font-size: clamp(1.18rem, 5.5vw, 1.45rem); }
+  .birthday-playful { font-size: clamp(1.2rem, 5.4vw, 1.45rem); }
+  .birthday-actions { gap: 0.65rem; }
+  .birthday-actions > button { flex: 1 1 100%; padding-inline: 1rem; }
+
+  .quiz-card { padding: clamp(1.25rem, 5vw, 1.8rem) clamp(0.9rem, 4vw, 1.3rem); border-radius: 24px; }
+  .quiz-meta { gap: 0.5rem; font-size: clamp(0.68rem, 3vw, 0.8rem); }
+  .quiz-question { font-size: clamp(1.35rem, 6vw, 1.65rem); }
+  .quiz-option-btn { min-width: 0; padding: 0.8rem 0.9rem; font-size: clamp(0.88rem, 3.8vw, 0.98rem); overflow-wrap: anywhere; }
+  .questions-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .fun-card { min-width: 0; padding: 1.35rem clamp(0.85rem, 4vw, 1.2rem); }
+  .fun-card h4 { font-size: clamp(1.2rem, 5vw, 1.4rem); }
+  .fun-card-btns { width: 100%; gap: 0.55rem; }
+  .fun-card-btns > button { flex: 1 1 100%; min-width: 0; padding: 0.65rem 0.8rem; font-size: clamp(0.82rem, 3.7vw, 0.92rem); }
+
+  .stationery-sheet { padding: 3.8rem clamp(1rem, 5vw, 1.5rem) 2.2rem; }
+  .unsaid-para { font-size: clamp(1.25rem, 5.8vw, 1.55rem); }
+
+  .playground-tabs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
+  .playground-tab { justify-content: center; min-width: 0; padding: 0.7rem 0.8rem; font-size: clamp(0.82rem, 3.7vw, 0.92rem); }
+  .playground-card { min-width: 0; padding: 1.15rem clamp(0.7rem, 3.5vw, 1rem); border-radius: 24px; }
+  .game-hud { justify-content: center; gap: 0.45rem; }
+  .hud-pill { padding: 0.38rem 0.65rem; font-size: clamp(0.72rem, 3vw, 0.85rem); }
+  .game-arena { height: clamp(300px, 95vw, 370px); border-radius: 20px; }
+  .game-overlay { padding: 0.85rem; }
+  .game-overlay h3 { font-size: clamp(1.35rem, 6vw, 1.7rem); }
+  .game-overlay p { font-size: 0.86rem; }
+  .game-legend { gap: 0.35rem; font-size: 0.74rem; }
+  .game-legend span { padding: 0.25rem 0.5rem; }
+  .game-feedback { max-width: calc(100% - 1rem); white-space: normal; text-align: center; }
+  .mobile-pad { flex-wrap: wrap; gap: 0.55rem; }
+  .mobile-pad .btn-soft { flex: 1 1 120px; min-width: 0; padding-inline: 0.6rem; }
+  .jar-note-card { padding: 1.2rem 1rem; }
+  .jar-note-text { font-size: clamp(1.2rem, 5.4vw, 1.4rem); }
+  .jar-bonus-banner { padding: 0.75rem 0.8rem; font-size: 0.84rem; }
+  .bloom-canvas { height: clamp(300px, 95vw, 360px); }
+  .bloom-hint { width: calc(100% - 2rem); padding: 0.5rem 0.7rem; font-size: clamp(0.76rem, 3.4vw, 0.86rem); }
+  .bloom-toolbar { align-items: flex-start; }
+  .bloom-toolbar > div { width: 100%; }
+  .bloom-toolbar > div > button { flex: 1 1 120px; min-width: 0; padding-inline: 0.7rem; font-size: 0.84rem; }
+
+  .newyear-section { padding-top: 6.5rem; }
+  .newyear-section .section-heading { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+  .calendar-card { width: min(220px, 100%); }
+  .newyear-msg { font-size: clamp(1.3rem, 5.6vw, 1.7rem); }
+  .newyear-wish { font-size: clamp(0.9rem, 3.8vw, 1rem); }
+  .fireworks-hint { max-width: 100%; font-size: clamp(0.72rem, 3.1vw, 0.82rem); }
+
+  .envelope-stage { padding-inline: 0; }
+  .vintage-envelope { height: clamp(190px, 58vw, 230px); }
+  .vintage-envelope-body { max-width: calc(100% - 2rem); font-size: clamp(0.95rem, 4.5vw, 1.1rem); }
+  .letter-paper { padding: 2rem clamp(1rem, 5vw, 1.4rem); }
+  .letter-body { font-size: clamp(1.2rem, 5.6vw, 1.5rem); }
+  .letter-signoff { font-size: clamp(1.5rem, 6vw, 1.9rem); }
+  .modal-backdrop { padding: 0.75rem; }
+  .modal-card { width: 100%; padding: 2.25rem 1rem 1.35rem; border-radius: 22px; }
+  .modal-card h3 { font-size: clamp(1.45rem, 6vw, 1.8rem) !important; overflow-wrap: normal; }
+  .modal-card p { font-size: clamp(0.86rem, 3.7vw, 0.95rem) !important; }
+  .modal-card .btn-primary, .modal-card .btn-soft { max-width: 100%; padding-inline: 0.9rem; font-size: 0.88rem; }
+  .site-footer { padding: 2.4rem 0.9rem 3rem; }
+  .site-footer p { max-width: 100%; font-size: clamp(0.82rem, 3.6vw, 0.92rem) !important; }
+  .surprises-counter { max-width: 100%; padding-inline: 0.75rem; font-size: 0.8rem; }
+}
+
 /* ==================== MODALS ==================== */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 120; display: grid; place-items: center;
@@ -621,4 +733,10 @@ a:focus-visible { outline: 3px solid rgba(217, 107, 147, 0.65); outline-offset: 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 640px) {
+  .stationery-sheet { padding-top: 3.8rem; }
+  .modal-backdrop { padding: 0.75rem; }
+  .modal-card { width: 100%; padding: 2.25rem 1rem 1.35rem; border-radius: 22px; }
 }

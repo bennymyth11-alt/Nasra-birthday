@@ -502,6 +502,7 @@ export default function App() {
   const [isOpeningIntro, setIsOpeningIntro] = useState(false);
 
   const [activeNav, setActiveNav] = useState('beginning');
+  const navLinksRef = useRef(null);
   const [burstItems, setBurstItems] = useState([]);
   const burstTimeoutRef = useRef(null);
   const [sparkles, setSparkles] = useState([]);
@@ -609,6 +610,17 @@ export default function App() {
     window.addEventListener('mousemove', onMove);
     return () => window.removeEventListener('mousemove', onMove);
   }, [entered]);
+
+  useEffect(() => {
+    if (!entered) return;
+    const nav = navLinksRef.current;
+    const activePill = nav?.querySelector(`[data-nav-id="${activeNav}"]`);
+    if (!nav || !activePill) return;
+    const navLeft = nav.getBoundingClientRect().left;
+    const pillRect = activePill.getBoundingClientRect();
+    const pillCenter = pillRect.left - navLeft + nav.scrollLeft + pillRect.width / 2;
+    nav.scrollTo({ left: pillCenter - nav.clientWidth / 2, behavior: 'smooth' });
+  }, [activeNav, entered]);
 
   useEffect(() => {
     if (!entered) return undefined;
@@ -796,11 +808,12 @@ export default function App() {
       ) : (
         <>
           <header className="floating-nav-wrap">
-            <nav className="nav-links" aria-label="Birthday sections">
+            <nav ref={navLinksRef} className="nav-links" aria-label="Birthday sections">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
+                  data-nav-id={item.id}
                   className={`nav-pill ${activeNav === item.id ? 'active' : ''}`}
                 >
                   <span>{item.emoji}</span>
@@ -834,7 +847,7 @@ export default function App() {
                   <span className="garden-badge">💌 Handcrafted by Bannu</span>
                 </div>
 
-                <a href="#birthday" className="btn-primary" style={{ textDecoration: 'none' }}>
+                <a href="#birthday" className="btn-primary hero-cta" style={{ textDecoration: 'none' }}>
                   Explore Your Birthday Corner 🎀
                 </a>
 
